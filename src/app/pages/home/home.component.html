@@ -1,0 +1,14 @@
+<h1>Proyecto: Hojaldras Ligia - Ejercicio Angular + Redux</h1>
+
+<!-- Contiene al componente hijo con el formulario -->
+<app-item-form (itemCreated)="onItemCreated($event)"></app-item-form>
+<!-- ^ requisito 6: el padre tiene un atributo para "recibir" el evento emitido por el hijo -->
+
+<hr />
+
+<app-item-list
+  [items]="items$ | async"
+  (remove)="remove($event)"
+  (upvote)="upvote($event)"
+  (downvote)="downvote($event)">
+</app-item-list>

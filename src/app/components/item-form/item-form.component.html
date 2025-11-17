@@ -1,0 +1,23 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label>Título</label>
+    <input type="text" formControlName="title" />
+    <!-- requisito 8: uso de ngIf y hasError para mostrar mensajes -->
+    <div *ngIf="form.get('title')?.touched">
+      <div *ngIf="form.get('title')?.hasError('required')">El título es requerido.</div>
+      <div *ngIf="form.get('title')?.hasError('minLengthParam')">
+        El título debe tener al menos {{ form.get('title')?.errors?.minLengthParam.requiredLength }} caracteres.
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <label>Descripción</label>
+    <input type="text" formControlName="description" />
+    <div *ngIf="form.get('description')?.touched && form.get('description')?.hasError('required')">
+      La descripción es requerida.
+    </div>
+  </div>
+
+  <button type="submit">Agregar</button>
+</form>

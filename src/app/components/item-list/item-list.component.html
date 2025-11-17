@@ -1,0 +1,16 @@
+<div *ngIf="items?.length; else empty">
+  <div *ngFor="let i of items">
+    <h3>{{ i.title }}</h3>
+    <p>{{ i.description }}</p>
+    <div>
+      <button (click)="upvote.emit(i.id)">👍 {{ i.votesUp }}</button>
+      <button (click)="downvote.emit(i.id)">👎 {{ i.votesDown }}</button>
+      <button (click)="remove.emit(i.id)">Borrar</button>
+    </div>
+    <hr />
+  </div>
+</div>
+
+<ng-template #empty>
+  <p>No hay elementos aún.</p>
+</ng-template>
